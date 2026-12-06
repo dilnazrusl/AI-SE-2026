@@ -1,0 +1,82 @@
+/* One template. Text colours are FIXED; only the background scene changes with the language. */
+:root{
+  --text:#1c2740; --muted:#3f4b66; --accent:#2b4fb8; --accent-text:#ffffff;
+  --panel:rgba(255,255,255,.88); --border:rgba(43,79,184,.18); --radius:18px;
+  --shadow:0 8px 28px rgba(28,39,64,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);line-height:1.65;background:#8fb4e8}
+body{min-height:100vh}
+
+/* backgrounds */
+.scene{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .7s ease}
+html[data-theme="ru"] .scene-ru,
+html[data-theme="kk"] .scene-kk,
+html[data-theme="en"] .scene-en{opacity:1}
+.twinkle{animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 1.25rem}
+section.wrap{padding-top:2.4rem;padding-bottom:.6rem}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.6rem;backdrop-filter:blur(6px)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid #14307e;outline-offset:2px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:1rem;background:var(--accent);color:var(--accent-text);padding:.5rem 1rem;border-radius:8px;z-index:50}
+
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem}
+.brand{font-weight:700;text-decoration:none;color:var(--text);margin-right:auto}
+nav{display:flex;gap:.95rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.92rem;padding:.2rem 0}
+nav a:hover{color:var(--accent);text-decoration:underline}
+.menu-btn{display:none;background:#fff;border:1px solid var(--border);border-radius:10px;padding:.35rem .7rem;color:var(--text);font-size:1.1rem;cursor:pointer}
+.lang{display:flex;gap:.25rem}
+.lang button{border:1px solid var(--border);background:#fff;color:var(--text);padding:.3rem .65rem;border-radius:10px;cursor:pointer;font-weight:700;font-size:.9rem}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+
+.hero{display:flex;gap:2rem;align-items:center;margin-top:2.2rem;animation:rise .7s ease both}
+.photo-frame{flex:none;width:200px;height:200px;border-radius:50%;padding:6px;background:linear-gradient(135deg,#fff,#cfe0ff 50%,#fff);box-shadow:0 0 0 4px rgba(43,79,184,.25),var(--shadow);display:grid;place-items:center;overflow:hidden}
+.photo-frame img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.photo-frame span{width:100%;height:100%;border-radius:50%;background:var(--accent);color:var(--accent-text);display:grid;place-items:center;font-size:4rem;font-weight:700}
+.photo-frame [hidden]{display:none}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.15;margin:0 0 .6rem}
+h2{font-size:1.55rem;margin:0 0 1rem;display:inline-block;padding:.25rem .9rem;background:var(--panel);border-radius:999px;border:1px solid var(--border);box-shadow:var(--shadow)}
+h3{margin:.2rem 0 .4rem;font-size:1.05rem}
+h3.sub{margin-top:1.6rem;background:var(--panel);display:inline-block;padding:.2rem .8rem;border-radius:999px}
+.lead{font-size:1.1rem;color:var(--muted);margin:.2rem 0 1rem}
+p{margin:.3rem 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-top:.6rem}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:var(--shadow);transition:transform .2s ease}
+.card:hover{transform:translateY(-3px)}
+.card p{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);padding:.6rem 1.25rem;border-radius:12px;text-decoration:none;font-weight:700;margin:.3rem .5rem .3rem 0;border:2px solid var(--accent)}
+.btn.ghost{background:#fff;color:var(--accent)}
+.btn[hidden]{display:none}
+.btn:hover{filter:brightness(1.08)}
+.small{font-size:.9rem;color:var(--muted)}
+footer{padding:2rem 1.25rem;text-align:center}
+footer.wrap{background:var(--panel);border-radius:var(--radius);margin:2rem auto 1.5rem;max-width:760px;padding:1rem 1.25rem}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+@media (max-width:760px){
+  .hero{flex-direction:column;text-align:center;padding:1.2rem}
+  .menu-btn{display:inline-block}
+  nav{display:none;width:100%;flex-direction:column;order:5;padding:.4rem 0}
+  nav.open{display:flex}
+  nav a{padding:.45rem 0;font-size:1rem}
+  .photo-frame{width:170px;height:170px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* horse above the footer: only in the Kazakh (steppe) theme */
+.meadow-strip{display:none;text-align:center;margin-top:2rem}
+.meadow-strip svg{width:min(240px,60vw);height:auto}
+html[data-theme="kk"] .meadow-strip{display:block}
